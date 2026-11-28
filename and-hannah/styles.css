@@ -931,7 +931,12 @@ textarea.form-input {
     }
 }
 
-.section-tab:hover,
+.section-tab:hover {
+    background: var(--cream);
+    border-color: var(--emerald);
+    color: var(--emerald);
+}
+
 .section-tab.active {
     background: var(--emerald);
     border-color: var(--emerald);
@@ -1150,7 +1155,38 @@ textarea.form-input {
    ========================================================================== */
 .rsvp-form {
     width: 100%;
-    max-width: 700px;
+    max-width: 720px;
+}
+
+.rsvp-form .content-section {
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.rsvp-form .content-section h3 {
+    margin: 0 0 12px 0;
+    font-size: 1.2rem;
+}
+
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+}
+
+.radio-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.radio-group input[type="radio"] {
+    accent-color: var(--emerald);
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    cursor: pointer;
 }
 
 .rsvp-success {

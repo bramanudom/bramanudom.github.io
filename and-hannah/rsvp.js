@@ -1,6 +1,13 @@
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyM57GVG5lXcQLi96KXUWzMsRctzq4Qfyk1qzrpYUoRfuSqdyI-BKkQ7mZ31M2IngQl/exec";
 
 // STEP 1: SEARCH GUEST
+nameInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        findBtn.click();
+    }
+});
+
 findBtn.onclick = () => {
     const name = nameInput.value.trim();
     if (!name) return;

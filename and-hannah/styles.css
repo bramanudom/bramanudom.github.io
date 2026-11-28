@@ -518,22 +518,23 @@ textarea.form-input {
     padding: 32px;
     border: 1px solid rgba(128, 48, 48, 0.1);
     border-radius: var(--radius);
+    border-style: dotted;
     max-width: 700px;
     margin-bottom: 80px;
+    border-width: 5px;
     text-align: center;
     position: relative;
 }
 
 .personal-note::before {
-    content: "♥";
+    content: "";
     position: absolute;
-    top: -24px;
+    top: -16px;
     left: 50%;
     transform: translateX(-50%);
-    background: none;
-    /* padding: 0 15px; */
-    color: var(--teak);
-    font-size: 2rem;
+    width: 30px;
+    height: 30px;
+    background: url('assets/heart.svg') no-repeat center / contain;
 }
 
 .card {

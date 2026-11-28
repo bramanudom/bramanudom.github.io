@@ -101,6 +101,10 @@ h1 {
     hyphens: auto;
 }
 
+h2 {
+    font-size: clamp(1.15rem, 3.8vw, 1.4rem);
+}
+
 /* ==========================================================================
    3. UTILITIES
    ========================================================================== */
@@ -506,8 +510,8 @@ textarea.form-input {
 }
 
 .card-title h1 {
-    margin: 0 0 10px 0;
-    font-size: clamp(1.2rem, 5vw, 2rem);
+    margin: 0;
+    font-size: clamp(1.45rem, 5.5vw, 2rem);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--teak);
@@ -519,8 +523,9 @@ textarea.form-input {
     border: 1px solid rgba(128, 48, 48, 0.1);
     border-radius: var(--radius);
     border-style: dotted;
-    max-width: 700px;
-    margin-bottom: 80px;
+    width: 100%;
+    max-width: 720px;
+    margin-bottom: 60px;
     border-width: 5px;
     text-align: center;
     position: relative;
@@ -539,7 +544,7 @@ textarea.form-input {
 
 .card {
     background: transparent;
-    padding: 0 0 0 24px;
+    padding: 0;
     margin-bottom: 60px;
     width: 100%;
 }
@@ -753,12 +758,18 @@ textarea.form-input {
 /* ==========================================================================
    10. SCHEDULE PAGE
    ========================================================================== */
+.timeline {
+    width: 100%;
+    max-width: 720px;
+}
+
 .schedule-row {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 40px;
-    margin-bottom: 50px;
+    margin-bottom: 60px;
     width: 100%;
 }
 
@@ -812,19 +823,31 @@ textarea.form-input {
     transform: rotate(1.5deg) translateY(-2px);
 }
 
-/* Mobile responsiveness layout collapse */
+/* Mobile responsiveness layout collapse:
+   Keep the doodle sticker on the left/right side of the text, and wrap the Polaroid below */
 @media (max-width: 768px) {
 
-    .schedule-row,
-    .schedule-row.reverse {
-        flex-direction: column;
-        gap: 20px;
+    .schedule-row {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
         margin-bottom: 45px;
+    }
+
+    .schedule-row.reverse {
+        flex-direction: row-reverse;
+        flex-wrap: wrap;
+    }
+
+    .schedule-row .card {
+        flex: 1 1 calc(100% - 140px);
     }
 
     .film-frame {
         max-width: 240px;
         padding: 10px 10px 24px 10px;
+        margin: 8px auto 0 auto;
     }
 
     .film-frame img {
@@ -845,10 +868,9 @@ textarea.form-input {
 }
 
 .doodle-accent {
-    width: 120px;
+    width: 145px;
     height: auto;
     flex-shrink: 0;
-    /* padding: 0 12px; */
     opacity: 0.9;
     pointer-events: none;
     /* Prevents users from accidentally grabbing/dragging the image asset */
@@ -856,7 +878,28 @@ textarea.form-input {
 }
 
 .doodle-lg {
-    width: 105px;
+    width: 165px;
+}
+
+/* Float stickers in the outer margin of schedule rows so text margins stay aligned */
+.schedule-row > .doodle-accent {
+    position: absolute;
+    left: -175px;
+    top: 50%;
+    margin-top: -75px;
+}
+
+.schedule-row.reverse > .doodle-accent {
+    left: auto;
+    right: -175px;
+}
+
+@media (max-width: 1200px) {
+    .schedule-row > .doodle-accent,
+    .schedule-row.reverse > .doodle-accent {
+        position: static;
+        margin-top: 0;
+    }
 }
 
 /* Organic Utility Adjustments (Simulating Hand-Placed Stamps) */
@@ -878,12 +921,12 @@ textarea.form-input {
 
 @media (max-width: 768px) {
     .doodle-accent {
-        width: 60px;
+        width: 95px;
         translate: 0 0;
     }
 
     .doodle-lg {
-        width: 80px;
+        width: 115px;
     }
 
     .subevent-wrapper {
@@ -948,7 +991,6 @@ textarea.form-input {
     width: 100%;
     max-width: 720px;
     margin-bottom: 50px;
-    padding-left: 8px;
     animation: calmFadeIn 0.3s ease-out;
 }
 
@@ -1139,11 +1181,6 @@ textarea.form-input {
 /* ==========================================================================
    14. ACCOMMODATIONS PAGE
    ========================================================================== */
-.hotels-intro {
-    max-width: 100%;
-    margin-bottom: 40px;
-}
-
 .hotels-intro-text {
     font-size: 0.95rem;
     line-height: 1.6;

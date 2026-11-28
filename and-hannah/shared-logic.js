@@ -59,18 +59,13 @@ const dictionary = {
 const globalHeader = `
     <nav class="sidebar-nav">
         <div class="nav-header">
-            <a href="schedule.html" class="nav-logo">Pet & Hannah</a>
+            <span class="nav-logo">Pet & Hannah</span>
             <button class="hamburger" id="menuToggle" aria-label="Toggle menu">
                 <span></span><span></span><span></span>
             </button>
         </div>
         
         <div class="nav-menu" id="navMenu">
-            <div class="lang-switcher">
-                <button id="btn-en" class="lang-btn" onclick="updateLanguage('en')">EN</button>
-                <button id="btn-th" class="lang-btn" onclick="updateLanguage('th')">TH</button>
-                <button id="btn-ko" class="lang-btn" onclick="updateLanguage('ko')">KO</button>
-            </div>
             <div class="nav-links">
                 <a href="schedule.html" data-i18n="nav_events">Schedule</a>
                 <a href="hotels.html" data-i18n="nav_hotels">Hotels</a>
@@ -78,6 +73,11 @@ const globalHeader = `
                 <a href="why.html" data-i18n="nav_why">Why Thailand?</a>
                 <a href="faq.html" data-i18n="nav_faq">FAQ</a>
                 <a href="rsvp.html" data-i18n="nav_rsvp">RSVP</a>
+            </div>
+            <div class="lang-switcher">
+                <button id="btn-en" class="lang-btn" onclick="updateLanguage('en')">EN</button>
+                <button id="btn-th" class="lang-btn" onclick="updateLanguage('th')">TH</button>
+                <button id="btn-ko" class="lang-btn" onclick="updateLanguage('ko')">KO</button>
             </div>
         </div>
     </nav>

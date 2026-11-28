@@ -57,7 +57,7 @@ body {
     color: var(--text);
     line-height: 1.6;
     overflow-x: hidden;
-    /* background-image: url('/and-hannah/assets/wedding-background.png'); */
+    /* background-image: url('assets/wedding-background.png'); */
     background-repeat: repeat;
     background-attachment: fixed;
     /* background-size: 400px; */

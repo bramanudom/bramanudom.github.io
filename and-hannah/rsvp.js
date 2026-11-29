@@ -1,4 +1,4 @@
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyM57GVG5lXcQLi96KXUWzMsRctzq4Qfyk1qzrpYUoRfuSqdyI-BKkQ7mZ31M2IngQl/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxQjxr7RsN3v28Ct4oeyKUkCfRQXNnws6ZemRYUsWwlEzzoF9-G9nXIJzT-L-jufjAN/exec";
 
 // STEP 1: SEARCH GUEST
 nameInput.addEventListener('keydown', (e) => {
@@ -42,6 +42,8 @@ findBtn.onclick = () => {
                     document.querySelectorAll('.baby-name').forEach(el => { el.innerText = guest.baby; });
                     document.getElementById('hiddenBabyName').value = guest.baby;
                 }
+
+                prefillExistingRsvp(guest);
             } else {
                 document.getElementById('lookupError').style.display = 'block';
                 findBtn.disabled = false;
@@ -53,6 +55,31 @@ findBtn.onclick = () => {
             findBtn.disabled = false;
         });
 };
+
+// Pre-fills radio buttons and text fields if the guest has already submitted an RSVP
+function prefillExistingRsvp(guest) {
+    const radioFields = [
+        'guest1Attend', 'guest1FridayAttend', 'guest1SundayAttend',
+        'guest2Attend', 'guest2FridayAttend', 'guest2SundayAttend',
+        'babyAttend', 'babyFridayAttend', 'babySundayAttend'
+    ];
+
+    radioFields.forEach(field => {
+        if (guest[field]) {
+            const radio = rsvpForm.querySelector(`input[name="${field}"][value="${guest[field]}"]`);
+            if (radio) radio.checked = true;
+        }
+    });
+
+    if (guest.Dietary) {
+        const dietaryEl = rsvpForm.querySelector('textarea[name="Dietary"]');
+        if (dietaryEl) dietaryEl.value = guest.Dietary;
+    }
+    if (guest.Song) {
+        const songEl = rsvpForm.querySelector('textarea[name="Song"]');
+        if (songEl) songEl.value = guest.Song;
+    }
+}
 
 // STEP 2: MULTI-STEP PAGE NAVIGATION
 function goToRsvpStep(stepNumber) {

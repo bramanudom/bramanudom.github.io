@@ -25,16 +25,21 @@ findBtn.onclick = () => {
                 rsvpForm.style.display = 'block';
 
                 document.getElementById('guest1Header').innerText = guest.name;
+                document.querySelectorAll('.guest1-name').forEach(el => { el.innerText = guest.name; });
                 document.getElementById('hiddenName1').value = guest.name;
 
                 if (guest.plusOne) {
                     document.getElementById('plusOneCard').style.display = 'block';
                     document.getElementById('guest2Header').innerText = guest.plusOne;
+                    document.querySelectorAll('.plus-one-section').forEach(el => { el.style.display = 'block'; });
+                    document.querySelectorAll('.guest2-name').forEach(el => { el.innerText = guest.plusOne; });
                     document.getElementById('hiddenName2').value = guest.plusOne;
                 }
                 if (guest.baby) {
                     document.getElementById('babyCard').style.display = 'block';
                     document.getElementById('babyHeader').innerText = guest.baby;
+                    document.querySelectorAll('.baby-section').forEach(el => { el.style.display = 'block'; });
+                    document.querySelectorAll('.baby-name').forEach(el => { el.innerText = guest.baby; });
                     document.getElementById('hiddenBabyName').value = guest.baby;
                 }
             } else {
@@ -49,7 +54,57 @@ findBtn.onclick = () => {
         });
 };
 
-// STEP 2: SUBMIT DATA
+// STEP 2: MULTI-STEP PAGE NAVIGATION
+function goToRsvpStep(stepNumber) {
+    document.querySelectorAll('.rsvp-step').forEach(stepEl => {
+        stepEl.classList.toggle('is-hidden', Number(stepEl.dataset.step) !== stepNumber);
+    });
+    const progressEl = document.getElementById('rsvpProgress');
+    if (progressEl) {
+        progressEl.innerText = `Step ${stepNumber} of 4`;
+    }
+}
+
+function nextRsvpStep(currentStep) {
+    const errEl = document.getElementById(`stepError${currentStep}`);
+    if (errEl) errEl.style.display = 'none';
+
+    if (currentStep === 1) {
+        const g1 = rsvpForm.querySelector('input[name="guest1Attend"]:checked');
+        if (!g1) {
+            if (errEl) errEl.style.display = 'block';
+            return;
+        }
+        const g2 = rsvpForm.querySelector('input[name="guest2Attend"]:checked');
+        const baby = rsvpForm.querySelector('input[name="babyAttend"]:checked');
+        const anyoneAttending =
+            g1.value === 'Attending' ||
+            (g2 && g2.value === 'Attending') ||
+            (baby && baby.value === 'Attending');
+
+        // If the entire party declined Saturday's wedding, submit right away
+        if (!anyoneAttending) {
+            rsvpForm.requestSubmit();
+            return;
+        }
+    } else if (currentStep === 2) {
+        const fri1 = rsvpForm.querySelector('input[name="guest1FridayAttend"]:checked');
+        if (!fri1) {
+            if (errEl) errEl.style.display = 'block';
+            return;
+        }
+    } else if (currentStep === 3) {
+        const sun1 = rsvpForm.querySelector('input[name="guest1SundayAttend"]:checked');
+        if (!sun1) {
+            if (errEl) errEl.style.display = 'block';
+            return;
+        }
+    }
+
+    goToRsvpStep(currentStep + 1);
+}
+
+// STEP 3: SUBMIT DATA
 rsvpForm.onsubmit = (e) => {
     e.preventDefault();
     const submitBtn = document.getElementById('submitBtn');

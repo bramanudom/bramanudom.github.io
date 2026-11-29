@@ -1292,6 +1292,70 @@ textarea.form-input {
     font-size: 1.2rem;
 }
 
+.rsvp-event-meta {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--teak);
+    margin-bottom: 4px;
+}
+
+.rsvp-progress {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(44, 62, 80, 0.5);
+    margin-bottom: 16px;
+}
+
+.rsvp-step {
+    animation: calmFadeIn 0.3s ease-out;
+}
+
+.rsvp-step-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.rsvp-step-header h2 {
+    margin: 4px 0 6px 0;
+    color: var(--emerald);
+}
+
+.rsvp-step-header p {
+    margin: 0;
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.rsvp-step-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.rsvp-back-btn {
+    background: none;
+    border: none;
+    color: var(--emerald);
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 12px;
+}
+
+.rsvp-back-btn:hover {
+    color: var(--teak);
+    text-decoration: underline;
+}
+
 .radio-group {
     display: flex;
     flex-wrap: wrap;

@@ -32,46 +32,152 @@
         </div>
 
         <form id="rsvpForm" class="rsvp-form is-hidden">
-            <div class="content-section card-top-teak">
-                <h3 id="guest1Header" class="text-left">Guest Name</h3>
-                <input type="hidden" name="hiddenName1" id="hiddenName1">
-                <div class="radio-group">
-                    <label><input type="radio" name="guest1Attend" value="Attending" required> Joyfully Accepts</label>
-                    <label><input type="radio" name="guest1Attend" value="Declining"> Regretfully Declines</label>
+            <div class="rsvp-progress" id="rsvpProgress">Step 1 of 4</div>
+
+            <!-- STEP 1: SATURDAY WEDDING -->
+            <div class="rsvp-step" data-step="1">
+                <div class="rsvp-step-header">
+                    <span class="rsvp-event-meta">Saturday, Nov 6 · 4:00 PM — 10:00 PM</span>
+                    <h2>The Wedding Ceremony &amp; Reception</h2>
+                    <p>Anantara Chiang Mai Resort</p>
+                </div>
+
+                <div class="content-section card-top-teak">
+                    <h3 id="guest1Header" class="text-left">Guest Name</h3>
+                    <input type="hidden" name="hiddenName1" id="hiddenName1">
+                    <div class="radio-group">
+                        <label><input type="radio" name="guest1Attend" value="Attending" required> Joyfully Accepts</label>
+                        <label><input type="radio" name="guest1Attend" value="Declining"> Regretfully Declines</label>
+                    </div>
+                </div>
+
+                <div id="plusOneCard" class="content-section card-top-midnightblue is-hidden">
+                    <h3 id="guest2Header" class="text-left">Plus One Name</h3>
+                    <input type="hidden" name="hiddenName2" id="hiddenName2">
+                    <div class="radio-group">
+                        <label><input type="radio" name="guest2Attend" value="Attending"> Joyfully Accepts</label>
+                        <label><input type="radio" name="guest2Attend" value="Declining"> Regretfully Declines</label>
+                    </div>
+                </div>
+
+                <div id="babyCard" class="content-section card-top-midnightblue is-hidden">
+                    <h3 id="babyHeader" class="text-left">Baby Name</h3>
+                    <input type="hidden" name="babyName" id="hiddenBabyName">
+                    <div class="radio-group">
+                        <label><input type="radio" name="babyAttend" value="Attending"> Joyfully Accepts</label>
+                        <label><input type="radio" name="babyAttend" value="Declining"> Regretfully Declines</label>
+                    </div>
+                </div>
+
+                <p id="stepError1" class="form-error text-center is-hidden">Please select a response before continuing.</p>
+
+                <div class="rsvp-step-actions">
+                    <button type="button" class="btn-submit" onclick="nextRsvpStep(1)">Next</button>
                 </div>
             </div>
 
-            <div id="plusOneCard" class="content-section card-top-midnightblue is-hidden">
-                <h3 id="guest2Header" class="text-left">Plus One Name</h3>
-                <input type="hidden" name="hiddenName2" id="hiddenName2">
-                <div class="radio-group">
-                    <label><input type="radio" name="guest2Attend" value="Attending"> Joyfully Accepts</label>
-                    <label><input type="radio" name="guest2Attend" value="Declining"> Regretfully Declines</label>
+            <!-- STEP 2: FRIDAY WELCOME DINNER -->
+            <div class="rsvp-step is-hidden" data-step="2">
+                <div class="rsvp-step-header">
+                    <span class="rsvp-event-meta">Friday, Nov 5 · 5:00 PM — 8:00 PM</span>
+                    <h2>Welcome Dinner: Moo Krata</h2>
+                    <p>Join us for a casual outdoor Thai BBQ dinner to kick off the weekend!</p>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="text-left guest1-name">Guest Name</h3>
+                    <div class="radio-group">
+                        <label><input type="radio" name="guest1FridayAttend" value="Attending"> Will Attend</label>
+                        <label><input type="radio" name="guest1FridayAttend" value="Declining"> Unable to Attend</label>
+                    </div>
+                </div>
+
+                <div class="content-section plus-one-section is-hidden">
+                    <h3 class="text-left guest2-name">Plus One Name</h3>
+                    <div class="radio-group">
+                        <label><input type="radio" name="guest2FridayAttend" value="Attending"> Will Attend</label>
+                        <label><input type="radio" name="guest2FridayAttend" value="Declining"> Unable to Attend</label>
+                    </div>
+                </div>
+
+                <div class="content-section baby-section is-hidden">
+                    <h3 class="text-left baby-name">Baby Name</h3>
+                    <div class="radio-group">
+                        <label><input type="radio" name="babyFridayAttend" value="Attending"> Will Attend</label>
+                        <label><input type="radio" name="babyFridayAttend" value="Declining"> Unable to Attend</label>
+                    </div>
+                </div>
+
+                <p id="stepError2" class="form-error text-center is-hidden">Please select a response before continuing.</p>
+
+                <div class="rsvp-step-actions">
+                    <button type="button" class="btn-submit" onclick="nextRsvpStep(2)">Next</button>
+                    <button type="button" class="rsvp-back-btn" onclick="goToRsvpStep(1)">← Back</button>
                 </div>
             </div>
 
-            <div id="babyCard" class="content-section card-top-midnightblue is-hidden">
-                <h3 id="babyHeader" class="text-left">Baby Name</h3>
-                <input type="hidden" name="babyName" id="hiddenBabyName">
-                <div class="radio-group">
-                    <label><input type="radio" name="babyAttend" value="Attending"> Joyfully Accepts</label>
-                    <label><input type="radio" name="babyAttend" value="Declining"> Regretfully Declines</label>
+            <!-- STEP 3: SUNDAY GOODBYE BRUNCH -->
+            <div class="rsvp-step is-hidden" data-step="3">
+                <div class="rsvp-step-header">
+                    <span class="rsvp-event-meta">Sunday, Nov 7 · 11:00 AM — 1:00 PM</span>
+                    <h2>Goodbye Brunch</h2>
+                    <p>One last coffee and meal together to say goodbye.</p>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="text-left guest1-name">Guest Name</h3>
+                    <div class="radio-group">
+                        <label><input type="radio" name="guest1SundayAttend" value="Attending"> Will Attend</label>
+                        <label><input type="radio" name="guest1SundayAttend" value="Declining"> Unable to Attend</label>
+                    </div>
+                </div>
+
+                <div class="content-section plus-one-section is-hidden">
+                    <h3 class="text-left guest2-name">Plus One Name</h3>
+                    <div class="radio-group">
+                        <label><input type="radio" name="guest2SundayAttend" value="Attending"> Will Attend</label>
+                        <label><input type="radio" name="guest2SundayAttend" value="Declining"> Unable to Attend</label>
+                    </div>
+                </div>
+
+                <div class="content-section baby-section is-hidden">
+                    <h3 class="text-left baby-name">Baby Name</h3>
+                    <div class="radio-group">
+                        <label><input type="radio" name="babySundayAttend" value="Attending"> Will Attend</label>
+                        <label><input type="radio" name="babySundayAttend" value="Declining"> Unable to Attend</label>
+                    </div>
+                </div>
+
+                <p id="stepError3" class="form-error text-center is-hidden">Please select a response before continuing.</p>
+
+                <div class="rsvp-step-actions">
+                    <button type="button" class="btn-submit" onclick="nextRsvpStep(3)">Next</button>
+                    <button type="button" class="rsvp-back-btn" onclick="goToRsvpStep(2)">← Back</button>
                 </div>
             </div>
 
-            <div class="content-section card-top-emerald">
-                <h3 class="text-left">Dietary Requirements</h3>
-                <textarea name="Dietary" placeholder="Allergies, vegetarian, etc." class="form-input"></textarea>
-            </div>
+            <!-- STEP 4: DIETARY & SONG REQUEST -->
+            <div class="rsvp-step is-hidden" data-step="4">
+                <div class="rsvp-step-header">
+                    <span class="rsvp-event-meta">Final Details</span>
+                    <h2>Almost Done!</h2>
+                </div>
 
-            <div class="content-section card-top-emerald">
-                <h3 class="text-left">Song Request</h3>
-                <textarea name="Song" placeholder="New Jeans Please" class="form-input"></textarea>
-            </div>
+                <div class="content-section card-top-emerald">
+                    <h3 class="text-left">Dietary Requirements</h3>
+                    <textarea name="Dietary" placeholder="Allergies, vegetarian, etc." class="form-input"></textarea>
+                </div>
 
-            <button type="submit" id="submitBtn">
-                Send RSVP
-            </button>
+                <div class="content-section card-top-emerald">
+                    <h3 class="text-left">Song Request</h3>
+                    <textarea name="Song" placeholder="New Jeans Please" class="form-input"></textarea>
+                </div>
+
+                <div class="rsvp-step-actions">
+                    <button type="submit" id="submitBtn">Send RSVP</button>
+                    <button type="button" class="rsvp-back-btn" onclick="goToRsvpStep(3)">← Back</button>
+                </div>
+            </div>
         </form>
 
         <div id="successMsg" class="content-section text-center rsvp-success is-hidden">

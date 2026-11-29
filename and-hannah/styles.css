@@ -232,13 +232,15 @@ main.container {
     transition: transform 0.25s ease, color 0.2s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.tapped {
     color: var(--white);
     text-decoration: none;
     transform: rotate(-10deg);
 }
 
-.nav-links a:nth-child(even):hover {
+.nav-links a:nth-child(even):hover,
+.nav-links a:nth-child(even).tapped {
     transform: rotate(10deg);
 }
 
@@ -376,6 +378,7 @@ main.container {
         font-size: 1.35rem;
         padding: 10px;
         display: block;
+        transition: transform 0.1s ease-out, color 0.1s ease-out;
     }
 
     .lang-switcher {
@@ -388,11 +391,11 @@ main.container {
 
     /* Inner page main sheet re-proportioned below the top bar */
     main.container {
-        margin: 100px 0 40px 0;
-        width: calc(100% - 30px);
+        margin: 90px 0 40px 0;
+        width: calc(100% - 16px);
         align-self: center;
         border-radius: var(--radius);
-        padding: 40px 20px;
+        padding: 36px 14px;
     }
 }
 
@@ -517,15 +520,13 @@ textarea.form-input {
 }
 
 .personal-note {
-    background-color: #fff4dc;
-    padding: 32px;
-    border: 1px solid rgba(128, 48, 48, 0.1);
-    border-radius: var(--radius);
-    border-style: dotted;
+    background-color: transparent;
+    padding: 24px 28px;
+    border: 28px solid transparent;
+    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cpath d='M 18 40 C 16 22 25 16 40 18 C 58 7 78 26 98 15 C 114 7 128 27 150 14 C 172 3 185 24 200 18 C 217 14 225 24 222 40 C 234 58 213 78 225 104 C 236 126 214 146 226 170 C 232 184 216 191 222 200 C 225 216 215 225 200 222 C 178 234 156 213 132 225 C 110 236 90 214 66 225 C 52 231 46 216 40 222 C 23 226 15 216 18 200 C 7 180 27 156 15 130 C 4 106 26 86 15 64 C 10 50 24 46 18 40 Z' fill='%23fff4dc' stroke='%23803030' stroke-opacity='0.28' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 40 fill round;
     width: 100%;
     max-width: 720px;
     margin-bottom: 60px;
-    border-width: 5px;
     text-align: center;
     position: relative;
 }
@@ -533,7 +534,7 @@ textarea.form-input {
 .personal-note::before {
     content: "";
     position: absolute;
-    top: -16px;
+    top: -32px;
     left: 50%;
     transform: translateX(-50%);
     width: 30px;
@@ -837,7 +838,7 @@ textarea.form-input {
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 16px;
+        gap: 8px;
         margin-bottom: 45px;
     }
 
@@ -847,7 +848,7 @@ textarea.form-input {
     }
 
     .schedule-row .card {
-        flex: 1 1 calc(100% - 140px);
+        flex: 1 1 calc(100% - 85px);
     }
 
     .film-frame {
@@ -955,16 +956,27 @@ textarea.form-input {
 
 @media (max-width: 768px) {
     .doodle-accent {
-        width: 95px;
+        width: 75px;
         translate: 0 0;
     }
 
     .doodle-lg {
-        width: 115px;
+        width: 90px;
     }
 
     .doodle-xl {
         width: 220px;
+    }
+
+    .schedule-row > .doodle-accent,
+    .place.has-sticker > .doodle-accent {
+        margin-left: -18px;
+    }
+
+    .schedule-row.reverse > .doodle-accent,
+    .place.has-sticker.sticker-right > .doodle-accent {
+        margin-left: 0;
+        margin-right: -18px;
     }
 
     .subevent-wrapper {
@@ -1247,6 +1259,13 @@ textarea.form-input {
 /* ==========================================================================
    14. ACCOMMODATIONS PAGE
    ========================================================================== */
+.hotels-intro {
+    width: 100%;
+    max-width: 720px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
 .hotels-intro-text {
     font-size: 0.95rem;
     line-height: 1.6;

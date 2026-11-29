@@ -142,6 +142,19 @@ function init() {
             btn.addEventListener('click', handleMenuToggle);
         }
 
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const navMenu = document.getElementById('navMenu');
+                if (navMenu && navMenu.classList.contains('show')) {
+                    e.preventDefault();
+                    link.classList.add('tapped');
+                    setTimeout(() => {
+                        window.location.href = link.href;
+                    }, 300); // Delay navigation to allow the tap effect to be visible
+                }
+            });
+        });
+
         initPolaroidZoom();
     }
 }

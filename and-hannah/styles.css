@@ -790,6 +790,7 @@ textarea.form-input {
 
 /* Polaroid-style photo frame */
 .film-frame {
+    position: relative;
     width: 100%;
     max-width: 220px;
     flex-shrink: 0;
@@ -798,12 +799,13 @@ textarea.form-input {
     border-radius: 2px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04), 0 2px 6px rgb(136 98 9 / 11%);
     border: 1px solid rgba(0, 0, 0, 0.04);
-    transition: transform .2s ease;
-    transform: 0.4s ease;
+    cursor: pointer;
+    transition: transform 0.25s ease;
 }
 
-.film-frame:hover {
+.film-frame.is-zoomed {
     transform: rotate(0deg) scale(2);
+    z-index: 100;
 }
 
 .film-frame img {
@@ -885,22 +887,50 @@ textarea.form-input {
     width: 165px;
 }
 
-/* Float stickers in the outer margin of schedule rows so text margins stay aligned */
-.schedule-row > .doodle-accent {
+.doodle-xl {
+    width: 270px;
+}
+
+.doodle-center {
+    display: block;
+    margin: 0 auto 20px auto;
+}
+
+/* Float stickers in the outer margin of schedule & list rows so text margins stay aligned */
+.schedule-row > .doodle-accent,
+.place.has-sticker > .doodle-accent {
     position: absolute;
     left: -175px;
     top: 50%;
     margin-top: -75px;
 }
 
-.schedule-row.reverse > .doodle-accent {
+.schedule-row.reverse > .doodle-accent,
+.place.has-sticker.sticker-right > .doodle-accent {
     left: auto;
     right: -175px;
 }
 
+.place.has-sticker {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.place.has-sticker.sticker-right {
+    flex-direction: row-reverse;
+}
+
+.place.has-sticker .place-body {
+    flex: 1;
+}
+
 @media (max-width: 1200px) {
     .schedule-row > .doodle-accent,
-    .schedule-row.reverse > .doodle-accent {
+    .schedule-row.reverse > .doodle-accent,
+    .place.has-sticker > .doodle-accent,
+    .place.has-sticker.sticker-right > .doodle-accent {
         position: static;
         margin-top: 0;
     }
@@ -931,6 +961,10 @@ textarea.form-input {
 
     .doodle-lg {
         width: 115px;
+    }
+
+    .doodle-xl {
+        width: 220px;
     }
 
     .subevent-wrapper {
@@ -1154,6 +1188,34 @@ textarea.form-input {
     text-transform: uppercase;
     color: var(--teak);
     opacity: 0.6;
+}
+
+.polaroid-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 35px;
+    width: 100%;
+    max-width: 760px;
+    margin: 20px auto 40px auto;
+}
+
+.place.has-photo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.place.has-photo .place-body {
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    .place.has-photo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
 
 /* Seamless Mobile Collapsing */

@@ -141,7 +141,34 @@ function init() {
         if (btn) {
             btn.addEventListener('click', handleMenuToggle);
         }
+
+        initPolaroidZoom();
     }
+}
+
+function initPolaroidZoom() {
+    const frames = document.querySelectorAll('.film-frame');
+    const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    frames.forEach(frame => {
+        if (supportsHover) {
+            frame.addEventListener('mouseenter', () => frame.classList.add('is-zoomed'));
+            frame.addEventListener('mouseleave', () => frame.classList.remove('is-zoomed'));
+        }
+
+        frame.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const alreadyZoomed = frame.classList.contains('is-zoomed');
+            frames.forEach(f => f.classList.remove('is-zoomed'));
+            if (!alreadyZoomed) {
+                frame.classList.add('is-zoomed');
+            }
+        });
+    });
+
+    document.addEventListener('click', () => {
+        frames.forEach(f => f.classList.remove('is-zoomed'));
+    });
 }
 
 document.addEventListener('DOMContentLoaded', init);
